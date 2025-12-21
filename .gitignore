@@ -1,0 +1,8 @@
+backup/tests/duplicati/backup/*
+!backup/tests/duplicati/backup/.gitkeep
+backup/tests/duplicati/config/*
+!backup/tests/duplicati/config/.gitkeep
+backup/tests/duplicati/restore/*
+!backup/tests/duplicati/restore/.gitkeep
+backup/tests/duplicati/logs/*
+!backup/tests/duplicati/logs/.gitkeep

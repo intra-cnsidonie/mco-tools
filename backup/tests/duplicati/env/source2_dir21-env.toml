@@ -1,0 +1,16 @@
+[general]
+BACKUP_NAME = "source2_dir21"
+
+[rsync]
+
+[duplicati]
+DUPLICATI_CONFIG = "/home/nicolas/Workspace/code/github/intra-cnsidonie/mco-tools/backup/tests/duplicati/config"
+SOURCE_DIR = "/home/nicolas/Workspace/code/github/intra-cnsidonie/mco-tools/backup/tests/source2/dir21"
+BACKUP_DIR = "/home/nicolas/Workspace/code/github/intra-cnsidonie/mco-tools/backup/tests/duplicati/backup"
+PODMAN_SECRET = "secret_${BACKUP_NAME}"
+EXTRA_ARGS = [
+"--dblock-size=50MB",
+"--zip-compression-level=6"
+]
+
+[rclone]
