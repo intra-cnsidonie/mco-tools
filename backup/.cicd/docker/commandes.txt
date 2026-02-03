@@ -1,0 +1,9 @@
+podman build --build-arg DUPLICATI_UID=$(id -u) --build-arg DUPLICATI_GID=$(id -g) -t local/duplicati:2.2.0.1_stable_2025-11-09 /home/nicolas/Workspace/code/github/intra-cnsidonie/mco-tools/backup/.cicd/docker --no-cache# Créez un fichier secret localement
+printf '%s' "MaPassphraseTrèsSecrète" > /tmp/duplicati_passphrase
+chmod 600 /tmp/duplicati_passphrase
+podman secret create duplicati-pass /tmp/duplicati_passphrase
+
+# Lancez la sauvegarde en montant le secret dans le conteneur et en indiquant --passphrase-file à Duplicati
+podman run --rm  -v /tmp/duplicati_passphrase:/home/duplicati/passphrase:ro   -v /home/nicolas/tmp/source1:/source:ro   -v /home/nicolas/duplicati/data:/duplicati/data -v /home/nicolas/duplicati/config:/duplicati/config  local/duplicati:2.2.0.1_stable_2025-11-09   backup "file:///duplicati/data/backups/source1" /source --encryption-module=aes --passphrase=$(cat /tmp/duplicati_passphrase)
+# ou
+podman compose -f podman-compose.yml run --rm backup-source1

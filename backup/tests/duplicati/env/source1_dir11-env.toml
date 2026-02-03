@@ -1,0 +1,28 @@
+[general]
+BACKUP_NAME = "source1_dir11"
+LOG_DIR = "/home/nicolas/Workspace/code/github/intra-cnsidonie/mco-tools/backup/tests/duplicati/logs"
+
+[rsync]
+
+[duplicati]
+DUPLICATI_CONFIG = "/home/nicolas/Workspace/code/github/intra-cnsidonie/mco-tools/backup/tests/duplicati/config"
+SOURCE_DIR = "/home/nicolas/Workspace/code/github/intra-cnsidonie/mco-tools/backup/tests/source1/dir11"
+BACKUP_DIR = "/home/nicolas/Workspace/code/github/intra-cnsidonie/mco-tools/backup/tests/duplicati/backup"
+PODMAN_SECRET = "secret_${BACKUP_NAME}"
+EXTRA_ARGS = [
+"--dblock-size=50MB",
+"--zip-compression-level=6"
+]
+
+[rclone]
+SOURCE_DIR = "/home/nicolas/Workspace/code/github/intra-cnsidonie/mco-tools/backup/tests/duplicati/backup/${BACKUP_NAME}"
+OPT_TRANSFERS = 4
+OPT_CHECKERS = 8
+OPT_TPSLIMIT = 10
+EXTRA_FLAGS = "--fast-list"
+
+CLOUDS = ["pcloud"]
+
+[rclone.pcloud]
+REMOTE_PATH = "pcloud:pbackup/${BACKUP_NAME}"
+

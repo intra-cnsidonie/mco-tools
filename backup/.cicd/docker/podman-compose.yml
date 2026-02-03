@@ -1,0 +1,30 @@
+version: '3.8'
+secrets:
+  duplicati-pass:
+    external: true
+services:
+  backup-source1:
+    image: local/duplicati:2.2.0.1_stable_2025-11-09
+    volumes:
+      - /home/nicolas/tmp/source1:/source:ro
+      - /home/nicolas/duplicati/data:/data
+    secrets:
+      - source: duplicati-pass
+        target: /run/duplicati/passphrase
+        mode: 0400
+    # Exemple: ajouter des options spécifiques par sauvegarde (ex: dblock-size)
+    entrypoint: ["backup", "file:///data/backups/source1", "/source", "--encryption-module=aes", "--passphrase-file=/run/duplicati/passphrase", "--dblock-size=50MB", "--zip-compression-level=6"]
+    deploy:
+      restart_policy:
+        condition: none
+
+  backup-source2:
+    image: local/duplicati:2.2.0.1_stable_2025-11-09
+    volumes:
+      - /home/nicolas/tmp/source2:/source:ro
+      - /home/nicolas/duplicati/data:/data
+    # Exemple: service sans options supplémentaires
+    entrypoint: ["backup", "file:///data/backups/source2", "/source", "--encryption-module=aes", "--passphrase-file=/run/duplicati/passphrase"]
+    deploy:
+      restart_policy:
+        condition: none
