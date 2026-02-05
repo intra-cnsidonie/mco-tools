@@ -1,6 +1,7 @@
 [general]
 BACKUP_NAME = "source1_dir11"
 LOG_DIR = "/home/nicolas/Workspace/code/github/intra-cnsidonie/mco-tools/backup/tests/duplicati/logs"
+BACKUP_TMP = "/tmp"
 
 [rsync]
 

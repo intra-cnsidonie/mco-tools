@@ -19,7 +19,7 @@ BACKUP_DIR="$1"
 RESTORE_DEST="$2"
 
 # Variables d'environnement optionnelles
-IMAGE="${IMAGE:-local/duplicati_ubi10:2.2.0.1_stable_2025-11-09}"
+IMAGE="${IMAGE:-local/duplicati:latest}"
 EXTRA_ARGS="${DUPLICATI_OPTS:-}"
 
 # Vérifier que le répertoire de backup existe
