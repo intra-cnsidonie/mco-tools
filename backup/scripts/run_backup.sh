@@ -20,6 +20,7 @@ with open('$TOML_FILE', 'rb') as f:
 
 backup_name = data['general']['BACKUP_NAME']
 log_dir = data['general'].get('LOG_DIR', '')
+backup_tmp = data['general'].get('BACKUP_TMP', '')
 duplicati_config = data['duplicati']['DUPLICATI_CONFIG']
 source_dir = data['duplicati']['SOURCE_DIR']
 backup_dir = data['duplicati']['BACKUP_DIR']
@@ -37,6 +38,7 @@ print(f"BACKUP_DIR={backup_dir}")
 print(f"PODMAN_SECRET={podman_secret}")
 print(f"EXTRA_ARGS={extra_args}")
 print(f"LOG_DIR={log_dir}")
+print(f"BACKUP_TMP={backup_tmp}")
 EOF
 )
 
@@ -48,7 +50,7 @@ BACKUP_DIR=$(echo "$PARSED_DATA" | grep '^BACKUP_DIR=' | cut -d'=' -f2-)
 PODMAN_SECRET=$(echo "$PARSED_DATA" | grep '^PODMAN_SECRET=' | cut -d'=' -f2-)
 EXTRA_ARGS=$(echo "$PARSED_DATA" | grep '^EXTRA_ARGS=' | cut -d'=' -f2-)
 LOG_DIR=$(echo "$PARSED_DATA" | grep '^LOG_DIR=' | cut -d'=' -f2-)
-
+BACKUP_TMP=$(echo "$PARSED_DATA" | grep '^BACKUP_TMP=' | cut -d'=' -f2-)
 # Additional options from TOML or env
 EXTRA_ARGS="${EXTRA_ARGS} ${DUPLICATI_OPTS:-}"
 IMAGE="${IMAGE:-local/duplicati:latest}"
@@ -77,12 +79,12 @@ mkdir -p $BACKUP_DIR
 mkdir -p $DUPLICATI_CONFIG/$BACKUP_NAME
 podman run --rm \
   -v "${SOURCE_DIR}:/source:ro" \
-  -v "${BACKUP_DIR}:/duplicati/data:U" \
+  -v "${BACKUP_DIR}:/duplicati/data" \
   -v "${DUPLICATI_CONFIG}/${BACKUP_NAME}:/duplicati/config:U" \
   --secret "${PODMAN_SECRET},type=mount,target=/run/secrets/${PODMAN_SECRET}" \
   --env PODMAN_SECRET="${PODMAN_SECRET}" \
   --userns=keep-id \
-  --tmpfs /tmp:rw,size=64M \
+  -v "${BACKUP_TMP}:/tmp" \
   "${IMAGE}" \
   backup "file:///duplicati/data/${BACKUP_NAME}" /source --encryption-module=aes ${EXTRA_ARGS}
 
