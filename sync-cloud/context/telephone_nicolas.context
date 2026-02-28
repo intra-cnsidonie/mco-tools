@@ -1,0 +1,8 @@
+# Exemple de fichier de configuration pour run_sync_and_sort.sh
+# Les chemins doivent être absolus ou relatifs au script
+cloud_name=pcloud
+cloud_src=test photos
+local_sync=/home/nicolas/Workspace/tmp/sync_photos/pcloud
+photos_dir=/home/nicolas/Workspace/tmp/sync_photos/photos
+videos_dir=/home/nicolas/Workspace/tmp/sync_photos/videos
+contexte=telephone_nicolas

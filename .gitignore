@@ -6,3 +6,5 @@ backup/tests/duplicati/restore/*
 !backup/tests/duplicati/restore/.gitkeep
 backup/tests/duplicati/logs/*
 !backup/tests/duplicati/logs/.gitkeep
+sync-cloud/logs/*
+!sync-cloud/logs/.gitkeep
